@@ -10,4 +10,5 @@ public interface IRecetasService{
     public List<Recetas> list();
     public void update(Recetas r);
     public Optional<Recetas> listId(Long id);
+    public void delete(Long id);
 }

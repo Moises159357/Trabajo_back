@@ -37,7 +37,7 @@ public class LenteController {
     }
 
     @PostMapping("/registrarLente")
-    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LenteDTO> registrar(@Valid @RequestBody LenteDTO dto) {
         Lente l = modelMapper.map(dto, Lente.class);
         l.setIdLente(null); // siempre se crea uno nuevo
@@ -60,7 +60,7 @@ public class LenteController {
     }
 
     @PutMapping("/actualizarLente")
-    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LenteDTO> actualizar(@Valid @RequestBody LenteDTO dto) {
         if (dto.getIdLente() == null) {
             throw new ResourceNotFoundException("Debe indicar el idLente a actualizar");

@@ -61,7 +61,7 @@ public class DetalleController {
     }
 
     @GetMapping("/listarDetalles")
-    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO','PACIENTE')")
     public ResponseEntity<List<DetalleDTO>> listar() {
         return ResponseEntity.ok(dS.listar().stream().map(this::toDTO).toList());
     }
@@ -82,7 +82,7 @@ public class DetalleController {
     }
 
     @GetMapping("/buscarDetallePorId/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO','PACIENTE')")
     public ResponseEntity<DetalleDTO> buscarId(@PathVariable Long id) {
         Detalle d = dS.listarId(id).orElseThrow(() ->
                 new ResourceNotFoundException("No existe el detalle con el id: " + id));
@@ -114,7 +114,7 @@ public class DetalleController {
     // ---------- Queries ----------
 
     @GetMapping("/buscarPorHistorial/{idHistorial}")
-    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO','PACIENTE')")
     public ResponseEntity<List<DetalleDTO>> buscarPorHistorial(@PathVariable Long idHistorial) {
         return ResponseEntity.ok(dS.buscarPorHistorial(idHistorial).stream().map(this::toDTO).toList());
     }

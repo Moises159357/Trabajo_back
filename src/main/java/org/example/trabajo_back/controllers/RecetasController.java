@@ -26,6 +26,7 @@ public class RecetasController {
     }
 
     @GetMapping("/listar")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO','PACIENTE')")
     public ResponseEntity<List<RecetasDTO>> listar() {
 
         List<RecetasDTO> lista = rS.list()
@@ -36,6 +37,7 @@ public class RecetasController {
     }
 
     @PostMapping("/registrar")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
     public ResponseEntity<RecetasDTO> registrar(
             @Valid @RequestBody RecetasDTO dto) {
 
@@ -59,6 +61,7 @@ public class RecetasController {
     }
 
     @PutMapping("/actualizar")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO')")
     public ResponseEntity<RecetasDTO> actualizar(
             @Valid @RequestBody RecetasDTO dto) {
         Recetas existente =rS.listId(dto.getIdReceta())
@@ -76,6 +79,7 @@ public class RecetasController {
     }
 
     @GetMapping("/buscarPorID/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','OFTALMOLOGO','PACIENTE')")
     public ResponseEntity<RecetasDTO> buscarId(@PathVariable Long id) {
         Recetas tr = rS.listId(id).orElseThrow(() ->
                 new ResourceNotFoundException(
@@ -83,5 +87,16 @@ public class RecetasController {
                 ));
         RecetasDTO dto = modelMapper.map(tr, RecetasDTO.class);
         return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/eliminar/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        rS.listId(id).orElseThrow(() ->
+                new ResourceNotFoundException(
+                        "No existe la receta con el id: " + id
+                ));
+        rS.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

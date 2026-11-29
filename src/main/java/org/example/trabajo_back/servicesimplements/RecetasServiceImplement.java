@@ -35,4 +35,9 @@ public class RecetasServiceImplement implements IRecetasService {
     public Optional<Recetas> listId(Long id) {
         return rR.findById(id);
     }
+
+    @Override
+    public void delete(Long id) {
+        rR.deleteById(id);
+    }
 }
