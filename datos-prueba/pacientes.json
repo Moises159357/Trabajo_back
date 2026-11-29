@@ -1,0 +1,11 @@
+{
+  "dni": "12345678",
+  "nombre": "Ana",
+  "apellidos": "Garcia Lopez",
+  "genero": "FEMENINO",
+  "correo": "ana.garcia@example.com",
+  "direccion": "Av. Los Olivos 123",
+  "telefono": "987654321",
+  "fechaNacimiento": "1995-04-12T00:00:00.000+00:00",
+  "fechaInscripcion": "2025-01-15"
+}

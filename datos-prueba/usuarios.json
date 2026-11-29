@@ -1,0 +1,13 @@
+{
+  "username": "usuario_prueba",
+  "password": "<hash-de-password>",
+  "enabled": true,
+  "roles": [
+    {
+      "rol": "ROLE_ADMIN",
+      "user": {
+        "id": 1
+      }
+    }
+  ]
+}

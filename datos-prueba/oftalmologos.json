@@ -1,0 +1,9 @@
+{
+  "nombres": "Carlos",
+  "apellidos": "Mendoza Ruiz",
+  "colegiatura": "CMP-12345",
+  "especialidad": "Oftalmologia general",
+  "correo": "carlos.mendoza@example.com",
+  "telefono": "987123456",
+  "disponibilidad": true
+}
