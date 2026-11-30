@@ -61,7 +61,7 @@ public class SecurityConfig {
 
         // Origen permitido: aplicación Angular
         configuration.setAllowedOrigins(
-                List.of("http://localhost:4200", "https://edward-15.github.io/OpticVision.github.io/bienvenida", "https://edward-15.github.io/OpticVision.github.io/login")
+                List.of("http://localhost:4200", "https://edward-15.github.io/OpticVision.github.io/bienvenida", "https://edward-15.github.io/OpticVision.github.io/login", "https://edward-15.github.io/OpticVision.github.io/")
         );
 
         // Métodos HTTP permitidos
